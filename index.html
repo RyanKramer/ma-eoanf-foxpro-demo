@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MA EOANF FoxPro-to-.NET 10 Migration Workbench | DynamicDuo LLC</title>
+  <meta name="description" content="Interactive Visual FoxPro to C# .NET 10 + SQL Server Modernization Workbench prototype for Massachusetts Executive Office for Administration &amp; Finance (BD-27-1003-EOAS-EOAS-135643).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102A43'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='monospace' font-size='14' font-weight='700'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="gov-banner" role="banner">
+    <div class="container gov-banner-inner">
+      <div class="brand-lockup">
+        <span class="seal-mark" aria-hidden="true">MA</span>
+        <div>
+          <div class="brand-kicker">Commonwealth of Massachusetts &middot; EOANF Modernization Prototype</div>
+          <div class="brand-title">Visual FoxPro &rarr; C# .NET 10 Migration Workbench</div>
+        </div>
+      </div>
+      <div class="banner-meta">
+        <span class="meta-pill">COMMBUYS <code>BD-27-1003-EOAS-EOAS-135643</code></span>
+        <span class="meta-pill pill-verified">WCAG 2.1 AA</span>
+        <span class="meta-pill">Prepared by DynamicDuo LLC</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">AI-Assisted Legacy Code Translation &middot; Zero Proprietary Runtime</div>
+          <h1 id="hero-heading">199 Visual FoxPro Modules, Deterministically Migrated to C# .NET 10 &amp; SQL Server.</h1>
+          <p class="hero-lead">
+            Built specifically for the Executive Office for Administration &amp; Finance (A&amp;F). Our human-verified AI translation pipeline preserves exact FoxPro fiscal behavior—from <code>QR86_26.PRG</code> daily cap rollups to <code>QRCAP1</code> capital budget queries—supporting both scheduled batch jobs and standalone on-demand execution on AWS EC2 &amp; Amazon RDS for SQL Server.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="hero-run-parity">Run Live Parity Check (QR86_26)</button>
+            <button type="button" class="btn btn-secondary" data-jump-tab="tab-execution">Launch .NET 10 Runner</button>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Migration Program Telemetry">
+          <div class="telemetry-header">
+            <span class="telemetry-title">Migration Baseline Telemetry</span>
+            <span class="status-dot-label"><span class="status-dot" aria-hidden="true"></span>House 1 Safe Schedule</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-value">199</div>
+              <div class="kpi-label">VFP <code>.PRG</code> Modules</div>
+              <div class="kpi-sub">18 fiscal domains &middot; Easy/Med/Complex</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">.NET 10</div>
+              <div class="kpi-label">Target C# Runtime</div>
+              <div class="kpi-sub">Web API + CLI &middot; SQL Server RDS</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">100%</div>
+              <div class="kpi-label">Checksum Parity Gate</div>
+              <div class="kpi-sub">Row count, totals &amp; SHA-256 diff</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">0 PII</div>
+              <div class="kpi-label">De-Identified Test Data</div>
+              <div class="kpi-sub">EOTSS &amp; GenAI Governance Ready</div>
+            </div>
+          </div>
+          <div class="telemetry-footer">
+            <span>Target Delivery: <strong>4 Waves (Outside Dec–Jan House 1)</strong></span>
+            <span>Warranty: <strong>6 Mo / Accepted Wave</strong></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="workbench-section" aria-label="Interactive Migration Workbench">
+      <div class="container">
+        <div class="tabs-bar" role="tablist" aria-label="Workbench Views">
+          <button type="button" role="tab" id="tab-parity" aria-selected="true" aria-controls="panel-parity" class="tab-btn active">
+            <span class="tab-num">01</span> Schema &amp; Code Parity Inspector
+          </button>
+          <button type="button" role="tab" id="tab-execution" aria-selected="false" aria-controls="panel-execution" class="tab-btn">
+            <span class="tab-num">02</span> .NET 10 Execution &amp; QRCAP1 Hub
+          </button>
+          <button type="button" role="tab" id="tab-cutover" aria-selected="false" aria-controls="panel-cutover" class="tab-btn">
+            <span class="tab-num">03</span> Phased Cutover &amp; Rollback
+          </button>
+          <button type="button" role="tab" id="tab-compliance" aria-selected="false" aria-controls="panel-compliance" class="tab-btn">
+            <span class="tab-num">04</span> EOTSS Security &amp; GenAI Audit
+          </button>
+        </div>
+
+        <!-- PANEL 1: PARITY INSPECTOR + 199 MODULE INVENTORY -->
+        <div id="panel-parity" role="tabpanel" aria-labelledby="tab-parity" class="tab-panel active">
+          <div class="panel-header">
+            <div>
+              <h2>Visual FoxPro &rarr; C# .NET 10 Translation &amp; Parity Inspector</h2>
+              <p>Inspect real EOANF Attachment C source (<code>QR86_26.PRG</code>) alongside its translated set-based C# .NET 10 + SQL Server implementation and automated checksum verification.</p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-emerald" id="btn-verify-parity">Verify Row-Count &amp; SHA-256 Parity</button>
+            </div>
+          </div>
+
+          <div id="parity-result-banner" class="parity-banner" aria-live="polite">
+            <div class="parity-metric">
+              <span class="parity-k">Source Module</span>
+              <span class="parity-v"><code>QR86_26.PRG</code> (167 LOC)</span>
+            </div>
+            <div class="parity-metric">
+              <span class="parity-k">VFP vs. SQL Server Rows</span>
+              <span class="parity-v" id="parity-rows">5,622 / 5,622 (Delta: 0)</span>
+            </div>
+            <div class="parity-metric">
+              <span class="parity-k">4-Level Rollup Checksum</span>
+              <span class="parity-v"><code id="parity-hash">a94f…31c8</code></span>
+            </div>
+            <div class="parity-metric">
+              <span class="parity-k">GenAI Traceability</span>
+              <span class="parity-v">Template <code>VFP-ROLLUP-v2.4</code> &middot; Unit Tests: 42/42</span>
+            </div>
+            <span class="badge badge-pass" id="parity-badge">PARITY VERIFIED</span>
+          </div>
+
+          <div class="code-compare-grid">
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <span class="lang-tag tag-legacy">LEGACY VFP 9</span>
+                  <strong>QR86_26.PRG</strong> <span class="muted">(Attachment C Sample)</span>
+                </div>
+                <span class="mono-meta">FREE .DBF + SEEK/SCAN</span>
+              </div>
+              <pre class="code-block" tabindex="0" aria-label="Legacy Visual FoxPro QR86_26.PRG source code"><code id="vfp-code-view"></code></pre>
+            </article>
+
+            <article class="code-card">
+              <div class="code-card-head">
+                <div>
+                  <span class="lang-tag tag-modern">TARGET C# .NET 10</span>
+                  <strong>Qr86DailyCapMovementService.cs</strong>
+                </div>
+                <span class="mono-meta">Amazon RDS SQL Server &middot; CTE</span>
+              </div>
+              <pre class="code-block" tabindex="0" aria-label="Migrated C# .NET 10 Qr86DailyCapMovementService source code"><code id="csharp-code-view"></code></pre>
+            </article>
+          </div>
+
+          <div class="inventory-block">
+            <div class="inventory-head">
+              <div>
+                <h3>Complete 199-Module EOANF Visual FoxPro Inventory (Attachment B)</h3>
+                <p>Filter all 199 Commonwealth modules by fiscal domain, complexity tier, or migration wave.</p>
+              </div>
+              <div class="filter-row">
+                <label class="sr-only" for="mod-search">Search modules</label>
+                <input type="search" id="mod-search" class="input" placeholder="Search PRG name (e.g. QRCAP1, LOADM8)...">
+                <label class="sr-only" for="mod-cat">Filter by category</label>
+                <select id="mod-cat" class="select">
+                  <option value="ALL">All 18 Fiscal Categories</option>
+                </select>
+                <label class="sr-only" for="mod-wave">Filter by wave</label>
+                <select id="mod-wave" class="select">
+                  <option value="ALL">All Waves (1–4)</option>
+                  <option value="1">Wave 1: Core &amp; XML Loads</option>
+                  <option value="2">Wave 2: Web, EASI &amp; FTE</option>
+                  <option value="3">Wave 3: Capital, MBA &amp; Cash Flow</option>
+                  <option value="4">Wave 4: Spending Plans &amp; Queries</option>
+                </select>
+              </div>
+            </div>
+            <div class="inventory-count" id="mod-count" aria-live="polite">Showing 199 of 199 modules</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">PRG Module</th>
+                    <th scope="col">EOANF Fiscal Category</th>
+                    <th scope="col">Complexity</th>
+                    <th scope="col">Wave</th>
+                    <th scope="col">Migration Gate</th>
+                  </tr>
+                </thead>
+                <tbody id="mod-table-body"></tbody>
+              </table>
+            </div>
+            <div class="table-pager">
+              <button type="button" class="btn btn-sm" id="mod-prev">Previous</button>
+              <span id="mod-page-info" class="mono-meta">Page 1 of 10</span>
+              <button type="button" class="btn btn-sm" id="mod-next">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: MODERNIZED EXECUTION & QRCAP1 REPORTING HUB -->
+        <div id="panel-execution" role="tabpanel" aria-labelledby="tab-execution" class="tab-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>.NET 10 Dual-Mode Execution Runner &amp; Capital Budget Reporting (QRCAP1)</h2>
+              <p>Every migrated module supports both <strong>scheduled batch execution</strong> (AWS EventBridge / Windows Scheduler) and <strong>standalone on-demand execution</strong> (REST Web API + CLI) backed by Amazon RDS for SQL Server.</p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-primary" id="btn-open-entry-modal">+ Validate New Capital Entry</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-csv">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="runner-grid">
+            <form class="runner-card" id="exec-form">
+              <h3>On-Demand / Scheduled Module Invoker</h3>
+              <div class="form-row">
+                <label for="exec-module">Migrated .NET 10 Module</label>
+                <select id="exec-module" class="select full">
+                  <option value="QRCAP1">QRCAP1 — Capital Budget Query &amp; Expenditure Rollup</option>
+                  <option value="QR86_26">QR86_26 — Daily Cap Movement by FY26 Level 1–4</option>
+                  <option value="LOADM8">LOADM8 — Accounting System XML Load (MMARS)</option>
+                  <option value="MAKE_TAX">MAKE_TAX — Data Population for Web (Tax Expenditure)</option>
+                  <option value="SPENDWM">SPENDWM — Legislative Ways &amp; Means Spending File</option>
+                </select>
+              </div>
+              <div class="form-two">
+                <div class="form-row">
+                  <label for="exec-mode">Invocation Mode</label>
+                  <select id="exec-mode" class="select full">
+                    <option value="api">Standalone Web API (POST /api/v1/jobs)</option>
+                    <option value="cli">Standalone CLI (eoanf-runner.exe --module)</option>
+                    <option value="batch">Scheduled Batch (02:00 EST Nightly Cron)</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="exec-fy">Fiscal Year</label>
+                  <select id="exec-fy" class="select full">
+                    <option value="FY26">FY 2026 (Active)</option>
+                    <option value="FY27">FY 2027 (Projected)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row checkbox-row">
+                <input type="checkbox" id="exec-dryrun" checked>
+                <label for="exec-dryrun">Run in Reconciliation Dry-Run Mode (Compare against VFP baseline without write commit)</label>
+              </div>
+              <button type="submit" class="btn btn-primary full">Execute Migrated .NET 10 Module</button>
+            </form>
+
+            <div class="console-card" aria-live="polite">
+              <div class="code-card-head">
+                <strong>Structured Execution Telemetry (.NET 10 + Serilog JSON)</strong>
+                <span class="mono-meta" id="exec-latency">Idle</span>
+              </div>
+              <pre class="code-block console-out" tabindex="0" aria-label="Structured .NET 10 execution JSON telemetry"><code id="exec-output">// Ready. Select a migrated EOANF module and click Execute to run parity-verified .NET 10 processing.</code></pre>
+            </div>
+          </div>
+
+          <div class="inventory-block">
+            <div class="inventory-head">
+              <div>
+                <h3>Live Capital Budget Dataset (<code>QRCAP1</code> — Sample of 5,622 Commonwealth Records)</h3>
+                <p>Search and filter actual EOANF capital budget records from Attachment C (<code>Copy_of_QRCAP1.xlsx</code>).</p>
+              </div>
+              <div class="filter-row">
+                <label class="sr-only" for="cap-search">Search capital projects</label>
+                <input type="search" id="cap-search" class="input" placeholder="Search program, agency, or description...">
+                <label class="sr-only" for="cap-dept">Filter by department</label>
+                <select id="cap-dept" class="select">
+                  <option value="ALL">All Departments</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Program ID</th>
+                    <th scope="col">Dept</th>
+                    <th scope="col">Agency &amp; Project Description</th>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="num">Authorized Budget</th>
+                    <th scope="col" class="num">Expended Total</th>
+                    <th scope="col">Utilization</th>
+                  </tr>
+                </thead>
+                <tbody id="cap-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PHASED CUTOVER, PARALLEL RUN & HOUSE 1 -->
+        <div id="panel-cutover" role="tabpanel" aria-labelledby="tab-cutover" class="tab-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>Phased 4-Wave Cutover, Parallel-Run Validation &amp; House 1 Blackout Schedule</h2>
+              <p>Zero-disruption migration sequenced around Massachusetts's December–January <strong>House 1 budget production cycle</strong> (Q&amp;A #18 &amp; #23), with a 10-working-day A&amp;F acceptance gate and 6-month warranty per accepted wave.</p>
+            </div>
+          </div>
+
+          <div class="house1-alert" role="note">
+            <strong>House 1 Budget Cycle Protection (Dec–Jan):</strong> All production cutovers and heavy SME UAT waves are explicitly scheduled between <strong>March and November</strong>. No production cutover occurs during December–January House 1 preparation.
+          </div>
+
+          <div class="wave-grid" id="wave-cards">
+            <article class="wave-card active" data-wave="1">
+              <div class="wave-top"><span class="wave-pill">Phase 0 &amp; Wave 1</span><span class="mono-meta">Weeks 1–8</span></div>
+              <h3>Discovery, Baseline &amp; Core SQL/XML Loads</h3>
+              <p>Validate all 199 modules, map interdependencies, finalize SQL Server schema proposals, and migrate 34 foundational load modules (<code>LOADM8</code>, <code>XML1A</code>, <code>WORKFLOW</code>, <code>FIX_H1D</code>).</p>
+              <div class="wave-meta"><span>34 Modules</span><span>14-Day Parallel Run</span></div>
+            </article>
+            <article class="wave-card" data-wave="2">
+              <div class="wave-top"><span class="wave-pill">Wave 2</span><span class="mono-meta">Weeks 9–16</span></div>
+              <h3>Web Population, EASI, FTE &amp; Tax Expenditure</h3>
+              <p>Migrate 42 operational modules powering public web feeds, EASI analytics, FTE tracking, earmarks, and tax expenditure budgets (<code>MAKE_TAX</code>, <code>EASIAUTO</code>, <code>POPFTE9B</code>, <code>TAX25C</code>).</p>
+              <div class="wave-meta"><span>42 Modules</span><span>14-Day Parallel Run</span></div>
+            </article>
+            <article class="wave-card" data-wave="3">
+              <div class="wave-top"><span class="wave-pill">Wave 3</span><span class="mono-meta">Weeks 17–24</span></div>
+              <h3>Capital Queries, MBA Loads &amp; Cash Flow</h3>
+              <p>Migrate 43 complex fiscal rollup and capital budget modules (<code>QRCAP1</code>, <code>QR86_26</code>, <code>CAPALL1</code>, <code>MBA_TRF</code>, <code>CASHBB26</code>) with penny-exact financial reconciliation.</p>
+              <div class="wave-meta"><span>43 Modules</span><span>21-Day Parallel Run</span></div>
+            </article>
+            <article class="wave-card" data-wave="4">
+              <div class="wave-top"><span class="wave-pill">Wave 4</span><span class="mono-meta">Weeks 25–32</span></div>
+              <h3>Spending Plans, Legislature &amp; Legacy Queries</h3>
+              <p>Migrate final 80 modules (<code>SPENDWM</code>, <code>REVWM</code>, <code>WORK1</code>, 63 FoxPro Queries), complete Azure DevOps handoff, technical staff training, and full VFP decommissioning readiness.</p>
+              <div class="wave-meta"><span>80 Modules</span><span>21-Day Parallel Run</span></div>
+            </article>
+          </div>
+
+          <div class="rollback-box">
+            <div class="rollback-head">
+              <div>
+                <h3>Parallel-Run Reconciliation &amp; Instant Rollback Gate</h3>
+                <p>Select a wave above or simulate a reconciliation variance to inspect the Commonwealth rollback protocol.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" class="btn btn-secondary" id="btn-sim-pass">Simulate Clean Parallel Run</button>
+                <button type="button" class="btn btn-amber" id="btn-sim-rollback">Simulate Variance &amp; Rollback</button>
+              </div>
+            </div>
+            <div id="rollback-status" class="rollback-output" aria-live="polite">
+              <strong>Gate Status: READY FOR CUTOVER</strong> — Legacy VFP <code>.DBF</code> snapshot and Amazon RDS SQL Server outputs match with 0.00 variance across 100% of test runs. A&amp;F retains 1-command rollback to VFP scheduler throughout parallel run; 6-month warranty clock starts upon written A&amp;F PM acceptance (10-working-day SLA).
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: EOTSS SECURITY, GENAI GOVERNANCE & ACCESSIBILITY -->
+        <div id="panel-compliance" role="tabpanel" aria-labelledby="tab-compliance" class="tab-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>EOTSS Security, GenAI Transparency &amp; WCAG 2.1 AA Compliance Tracker</h2>
+              <p>Every deliverable aligns with Massachusetts EOTSS Enterprise Information Security Policies, <code>mass.gov/accessibility</code>, and RFQ Section V.B GenAI governance.</p>
+            </div>
+          </div>
+
+          <div class="compliance-grid">
+            <article class="comp-card">
+              <div class="comp-head"><span class="badge badge-pass">COMPLIANT</span><h3>EOTSS Information Security &amp; Pen-Test Readiness</h3></div>
+              <ul>
+                <li>Parameterized Dapper/EF Core queries eliminating SQL injection across all 199 modules.</li>
+                <li>Zero hardcoded credentials; AWS Secrets Manager / IAM Role auth for Amazon RDS SQL Server.</li>
+                <li>Automated Azure DevOps CI/CD with SAST, NuGet CVE scanning, and rapid remediation of 3rd-party A&amp;F pen-test findings.</li>
+                <li>De-identified/mock test datasets only; zero production PII exposed to dev environments (M.G.L. c. 93H / c. 66A aligned).</li>
+              </ul>
+            </article>
+            <article class="comp-card">
+              <div class="comp-head"><span class="badge badge-pass">COMPLIANT</span><h3>GenAI Governance &amp; IP Boundaries (Q&amp;A #6, #7, #19–#21)</h3></div>
+              <ul>
+                <li>Project-specific prompt templates, translation specs, validation harnesses, and QA logs delivered in full to A&amp;F.</li>
+                <li>GenAI tools operate strictly at development-time—<strong>zero GenAI models or proprietary runtimes</strong> embedded in delivered C# .NET 10 code.</li>
+                <li>100% editable, maintainable C# source code transferred to the Commonwealth with zero vendor lock-in.</li>
+                <li>Zero training of external AI models on Commonwealth source code or fiscal data.</li>
+              </ul>
+            </article>
+            <article class="comp-card">
+              <div class="comp-head"><span class="badge badge-pass">COMPLIANT</span><h3>WCAG 2.1 AA &amp; Digital Asset Accessibility</h3></div>
+              <ul>
+                <li>While UI/front-end forms are excluded from migration scope, all delivered technical documentation, runbooks, training guides, and operational APIs meet <code>mass.gov/accessibility</code> (WCAG 2.1 AA).</li>
+                <li>Tagged accessible PDFs, semantic HTML documentation, keyboard-navigable operational tools, and &ge;4.5:1 contrast verified via automated axe-core audits.</li>
+              </ul>
+            </article>
+            <article class="comp-card">
+              <div class="comp-head"><span class="badge badge-pass">COMPLIANT</span><h3>ITS86 SOW, Testing &amp; Knowledge Transfer</h3></div>
+              <ul>
+                <li>Comprehensive xUnit automated unit test suite + system/integration parity harness authored by vendor for all 199 modules (Q&amp;A #2).</li>
+                <li>Structured technical staff training &amp; Azure DevOps handover sessions tailored for A&amp;F engineers (Q&amp;A #8).</li>
+                <li>Fixed-price milestone billing tied to written A&amp;F PM acceptance + 6-month post-acceptance warranty per wave.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACCESSIBLE MODAL FOR CAPITAL ENTRY VALIDATION -->
+  <div id="entry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">Validate Capital Budget Record (SQL Server Schema Check)</h2>
+        <button type="button" class="icon-close" id="btn-close-modal" aria-label="Close validation modal">&times;</button>
+      </div>
+      <form id="cap-entry-form">
+        <div class="form-two">
+          <div class="form-row">
+            <label for="f-prog">Program Code (<code>char(8)</code>)</label>
+            <input type="text" id="f-prog" class="input full" required maxlength="8" placeholder="e.g. BRC2701I">
+          </div>
+          <div class="form-row">
+            <label for="f-dept">Dept Code (<code>char(3)</code>)</label>
+            <input type="text" id="f-dept" class="input full" required maxlength="3" placeholder="e.g. BRC">
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="f-agency">Agency Name</label>
+          <input type="text" id="f-agency" class="input full" required placeholder="e.g. Bristol Community College">
+        </div>
+        <div class="form-row">
+          <label for="f-desc">Project Description</label>
+          <input type="text" id="f-desc" class="input full" required placeholder="e.g. Building E Roof Replacement">
+        </div>
+        <div class="form-two">
+          <div class="form-row">
+            <label for="f-budget">Authorized Budget ($)</label>
+            <input type="number" id="f-budget" class="input full" required min="1" step="0.01" placeholder="150000">
+          </div>
+          <div class="form-row">
+            <label for="f-exp">Expended Total ($)</label>
+            <input type="number" id="f-exp" class="input full" required min="0" step="0.01" placeholder="45000">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Validate &amp; Append to QRCAP1</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>DynamicDuo LLC</strong> &middot; Massachusetts EOANF FoxPro Modernization Prototype (<code>BD-27-1003-EOAS-EOAS-135643</code>)
+      </div>
+      <div class="footer-right">
+        Ryan Kramer, Co-Founder &amp; Sole Owner &middot; <code>ryan@dynamicduo.io</code> &middot; Built with zero proprietary runtime dependencies
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
