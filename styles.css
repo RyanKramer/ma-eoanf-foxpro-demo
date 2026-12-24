@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --slate-900: #102A43;
   --slate-800: #1E3A5F;
@@ -396,4 +397,95 @@ code, pre { font-family: var(--font-mono); }
   .tabs-bar, .wave-grid, .kpi-grid, .form-two { grid-template-columns: 1fr; }
   .tab-panel { padding: 1rem; }
   .hero { padding: 1.75rem 0; }
+}
+
+/* Wave 1 Depth Additions: Sample Switcher, Clickable Inventory Drawer, 18-Category Dependency Map, Batch Scheduler */
+.sample-switcher {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.sample-pill {
+  background: #fff; border: 1px solid #cbd5e1; color: #1e293b;
+  padding: 8px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.sample-pill:hover { border-color: #1e3a5f; color: #1e3a5f; }
+.sample-pill.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+.sample-pill span { opacity: 0.78; font-weight: 400; margin-left: 4px; font-size: 0.78rem; }
+
+.data-table tbody tr.mod-row { cursor: pointer; transition: background 0.12s; }
+.data-table tbody tr.mod-row:hover { background: #f1f5f9; }
+.inspect-btn {
+  background: #f8fafc; border: 1px solid #cbd5e1; color: #1e3a5f;
+  padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.inspect-btn:hover { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+
+.mod-drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 95;
+}
+.mod-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(600px, 96vw);
+  background: #fff; z-index: 100; box-shadow: -8px 0 32px rgba(15, 23, 42, 0.25);
+  display: flex; flex-direction: column;
+}
+.mod-drawer-head {
+  padding: 18px 22px; border-bottom: 1px solid #e2e8f0;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  background: #f8fafc;
+}
+.mod-drawer-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+.drawer-section {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+}
+.drawer-section h4 { margin: 0 0 8px; font-size: 0.88rem; color: #1e3a5f; text-transform: uppercase; letter-spacing: 0.04em; }
+.drawer-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 0.86rem; }
+.drawer-kv dt { color: #64748b; font-weight: 600; }
+.drawer-kv dd { margin: 0; color: #0f172a; word-break: break-word; }
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-chip {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+  background: #e2e8f0; color: #1e293b;
+}
+.tag-chip.up { background: #dbeafe; color: #1e40af; }
+.tag-chip.down { background: #fef3c7; color: #92400e; }
+.tag-chip.tbl { background: #ecfdf5; color: #065f46; font-family: monospace; }
+
+/* 18-Category Dependency Map */
+.dep-tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0; }
+.dep-tier {
+  background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;
+}
+.dep-tier-head {
+  font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #475569; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+}
+.dep-node {
+  width: 100%; text-align: left; background: #fff; border: 1.5px solid #cbd5e1;
+  border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; cursor: pointer;
+  transition: all 0.14s; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 600; color: #0f172a;
+}
+.dep-node:hover { border-color: #1e3a5f; }
+.dep-node.selected { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+.dep-node.upstream { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+.dep-node.downstream { background: #fef3c7; border-color: #d97706; color: #78350f; }
+.dep-count { font-size: 0.74rem; opacity: 0.8; white-space: nowrap; }
+.dep-inspector {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 18px; margin-top: 12px;
+}
+
+/* Scheduled Batch Wave Runner */
+.batch-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 20px; }
+.batch-list { display: grid; gap: 10px; }
+.batch-item {
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 14px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.batch-item h4 { margin: 0 0 2px; font-size: 0.92rem; color: #0f172a; }
+.batch-item p { margin: 0; font-size: 0.8rem; color: #475569; }
+@media (max-width: 980px) {
+  .dep-tiers, .batch-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .drawer-kv { grid-template-columns: 1fr; }
 }

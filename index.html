@@ -96,6 +96,9 @@
           <button type="button" role="tab" id="tab-compliance" aria-selected="false" aria-controls="panel-compliance" class="tab-btn">
             <span class="tab-num">04</span> EOTSS Security &amp; GenAI Audit
           </button>
+          <button type="button" role="tab" id="tab-deps" aria-selected="false" aria-controls="panel-deps" class="tab-btn">
+            <span class="tab-num">05</span> Dependency Map (18 Categories)
+          </button>
         </div>
 
         <!-- PANEL 1: PARITY INSPECTOR + 199 MODULE INVENTORY -->
@@ -110,10 +113,16 @@
             </div>
           </div>
 
+          <div class="sample-switcher" role="group" aria-label="Select translated module sample">
+            <button type="button" class="sample-pill active" data-sample="QR86_26">QR86_26.PRG <span>Capital Queries</span></button>
+            <button type="button" class="sample-pill" data-sample="LOADM8">LOADM8.PRG <span>Accounting XML Loads</span></button>
+            <button type="button" class="sample-pill" data-sample="MBA_TRF">MBA_TRF.PRG <span>MBA Loads</span></button>
+            <button type="button" class="sample-pill" data-sample="CASHBB26">CASHBB26.PRG <span>Cash Flow</span></button>
+          </div>
           <div id="parity-result-banner" class="parity-banner" aria-live="polite">
             <div class="parity-metric">
               <span class="parity-k">Source Module</span>
-              <span class="parity-v"><code>QR86_26.PRG</code> (167 LOC)</span>
+              <span class="parity-v" id="parity-source"><code>QR86_26.PRG</code> (167 LOC)</span>
             </div>
             <div class="parity-metric">
               <span class="parity-k">VFP vs. SQL Server Rows</span>
@@ -125,9 +134,9 @@
             </div>
             <div class="parity-metric">
               <span class="parity-k">GenAI Traceability</span>
-              <span class="parity-v">Template <code>VFP-ROLLUP-v2.4</code> &middot; Unit Tests: 42/42</span>
+              <span class="parity-v" id="parity-trace">Template <code>EOANF-VFP-ROLLUP-v2.4</code> &middot; 42 planned xUnit cases</span>
             </div>
-            <span class="badge badge-pass" id="parity-badge">PARITY VERIFIED</span>
+            <span class="badge badge-blue" id="parity-badge">ILLUSTRATIVE PARITY DEMO</span>
           </div>
 
           <div class="code-compare-grid">
@@ -135,9 +144,9 @@
               <div class="code-card-head">
                 <div>
                   <span class="lang-tag tag-legacy">LEGACY VFP 9</span>
-                  <strong>QR86_26.PRG</strong> <span class="muted">(Attachment C Sample)</span>
+                  <strong id="vfp-title">QR86_26.PRG</strong> <span class="muted" id="vfp-sub">(Attachment C Sample)</span>
                 </div>
-                <span class="mono-meta">FREE .DBF + SEEK/SCAN</span>
+                <span class="mono-meta" id="vfp-meta">FREE .DBF + SEEK/SCAN</span>
               </div>
               <pre class="code-block" tabindex="0" aria-label="Legacy Visual FoxPro QR86_26.PRG source code"><code id="vfp-code-view"></code></pre>
             </article>
@@ -146,9 +155,9 @@
               <div class="code-card-head">
                 <div>
                   <span class="lang-tag tag-modern">TARGET C# .NET 10</span>
-                  <strong>Qr86DailyCapMovementService.cs</strong>
+                  <strong id="cs-title">Qr86DailyCapMovementService.cs</strong>
                 </div>
-                <span class="mono-meta">Amazon RDS SQL Server &middot; CTE</span>
+                <span class="mono-meta" id="cs-meta">Amazon RDS SQL Server &middot; GROUPING SETS CTE</span>
               </div>
               <pre class="code-block" tabindex="0" aria-label="Migrated C# .NET 10 Qr86DailyCapMovementService source code"><code id="csharp-code-view"></code></pre>
             </article>
@@ -158,7 +167,7 @@
             <div class="inventory-head">
               <div>
                 <h3>Complete 199-Module EOANF Visual FoxPro Inventory (Attachment B)</h3>
-                <p>Filter all 199 Commonwealth modules by fiscal domain, complexity tier, or migration wave.</p>
+                <p>Filter all 199 Commonwealth modules by fiscal domain, complexity tier, or migration wave. <strong>Click any row</strong> to inspect dependencies, target C# class, SQL Server tables, and GenAI traceability.</p>
               </div>
               <div class="filter-row">
                 <label class="sr-only" for="mod-search">Search modules</label>
@@ -187,7 +196,8 @@
                     <th scope="col">EOANF Fiscal Category</th>
                     <th scope="col">Complexity</th>
                     <th scope="col">Wave</th>
-                    <th scope="col">Migration Gate</th>
+                    <th scope="col">Planned Gate (Illustrative)</th>
+                    <th scope="col">Inspect</th>
                   </tr>
                 </thead>
                 <tbody id="mod-table-body"></tbody>
@@ -257,6 +267,26 @@
                 <span class="mono-meta" id="exec-latency">Idle</span>
               </div>
               <pre class="code-block console-out" tabindex="0" aria-label="Structured .NET 10 execution JSON telemetry"><code id="exec-output">// Ready. Select a migrated EOANF module and click Execute to run parity-verified .NET 10 processing.</code></pre>
+            </div>
+          </div>
+
+
+          <div class="inventory-block" style="margin-top:22px">
+            <div class="inventory-head">
+              <div>
+                <h3>Nightly Scheduled Batch Runner (AWS EventBridge / Windows Task Scheduler)</h3>
+                <p>Simulated sequential wave execution alongside the on-demand CLI/API runner above. Click any wave to stream dependency pre-checks and parity reconciliation logs.</p>
+              </div>
+            </div>
+            <div class="batch-grid">
+              <div class="batch-list" id="batch-wave-list"></div>
+              <div class="console-card" aria-live="polite">
+                <div class="code-card-head">
+                  <strong>Scheduled Batch Run Log (Illustrative)</strong>
+                  <span class="mono-meta" id="batch-status">Ready</span>
+                </div>
+                <pre class="code-block console-out" tabindex="0"><code id="batch-log-output">// Select any scheduled wave on the left to simulate nightly sequential batch execution.</code></pre>
+              </div>
             </div>
           </div>
 
@@ -396,6 +426,18 @@
             </article>
           </div>
         </div>
+
+        <!-- PANEL 5: 18-CATEGORY INTERACTIVE DEPENDENCY MAP -->
+        <div id="panel-deps" role="tabpanel" aria-labelledby="tab-deps" class="tab-panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>18-Category Fiscal Pipeline &amp; Dependency Map</h2>
+              <p>Click any Attachment B fiscal category to highlight its <strong style="color:#1e40af">upstream dependencies</strong> and <strong style="color:#92400e">downstream consumers</strong> across Waves 1–4, inspect SQL Server handoff tables, and filter the 199-module inventory.</p>
+            </div>
+          </div>
+          <div class="dep-tiers" id="dep-tiers"></div>
+          <div class="dep-inspector" id="dep-inspector" aria-live="polite"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -454,6 +496,19 @@
       </div>
     </div>
   </footer>
+
+  
+  <div class="mod-drawer-backdrop" id="mod-drawer-backdrop" hidden></div>
+  <aside class="mod-drawer" id="mod-drawer" role="dialog" aria-modal="true" aria-labelledby="mod-drawer-title" hidden>
+    <div class="mod-drawer-head">
+      <div>
+        <span class="badge badge-blue" id="mod-drawer-badge">Attachment B Module</span>
+        <h3 id="mod-drawer-title" style="margin:6px 0 0">Module Details</h3>
+      </div>
+      <button type="button" class="inspect-btn" id="mod-drawer-close" aria-label="Close module drawer">&times; Close</button>
+    </div>
+    <div class="mod-drawer-body" id="mod-drawer-body"></div>
+  </aside>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
