@@ -466,20 +466,17 @@
   renderDepMap();
 
   // Keyboard navigation (ArrowLeft/ArrowRight/Home/End) for WCAG 2.1 AA tablist
-  const tabBtns = Array.from(document.querySelectorAll('[role="tablist"] [role="tab"]'));
-  tabBtns.forEach((btn, idx) => {
+  const kbTabBtns = Array.from(document.querySelectorAll('[role="tablist"] [role="tab"]'));
+  kbTabBtns.forEach((btn, idx) => {
     btn.addEventListener('keydown', (e) => {
       let next = null;
-      if (e.key === 'ArrowRight') next = tabBtns[(idx + 1) % tabBtns.length];
-      else if (e.key === 'ArrowLeft') next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
-      else if (e.key === 'Home') next = tabBtns[0];
-      else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
-      if (next) {
-        e.preventDefault();
-        next.click();
-        next.focus();
-      }
+      if (e.key === 'ArrowRight') next = kbTabBtns[(idx + 1) % kbTabBtns.length];
+      else if (e.key === 'ArrowLeft') next = kbTabBtns[(idx - 1 + kbTabBtns.length) % kbTabBtns.length];
+      else if (e.key === 'Home') next = kbTabBtns[0];
+      else if (e.key === 'End') next = kbTabBtns[kbTabBtns.length - 1];
+      if (next) { e.preventDefault(); next.click(); next.focus(); }
     });
+  });
   });
 
 })();
