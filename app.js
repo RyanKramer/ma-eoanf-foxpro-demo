@@ -477,6 +477,4 @@
       if (next) { e.preventDefault(); next.click(); next.focus(); }
     });
   });
-  });
-
 })();
